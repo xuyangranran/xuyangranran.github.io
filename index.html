@@ -929,7 +929,7 @@ if(/^#(about|education|projects|research|publications|manuscript|blog|frames|pat
    <div class="project-grid">
     <article class="project" aria-labelledby="weave-name">
      <figure class="viz volume">
-      <canvas tabindex="0" role="img" width="900" height="600" aria-describedby="volume-instructions volume-source" aria-label="Interactive 3D view of the thyroid reference mask"></canvas>
+      <canvas tabindex="0" role="img" width="900" height="600" aria-describedby="volume-instructions source-note" aria-label="Interactive 3D view of the thyroid reference mask"></canvas>
       <figcaption><span>Fig. 01</span><label class="sweep-mode"><b>Thyroid surface</b><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m1.5 4.2 4.5 4.5 4.5-4.5"/></svg><select aria-label="Thyroid display"><option value="mesh">Thyroid surface</option><option value="raw">Original voxels</option></select></label></figcaption>
       <span class="sr" id="volume-instructions">Reference volume from a CT-derived thyroid mask. Press Space to pause or resume rotation. Drag or use the arrow keys to rotate. Press Home to reset.</span>
       <div class="transport"><button class="playback" type="button" aria-label="Pause thyroid rotation"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause-shape" d="M4 3h4v14H4zM12 3h4v14h-4z"/><path class="play-shape" d="M5 2.5 17 10 5 17.5Z"/></svg></button><span class="gesture" aria-hidden="true">Drag to rotate</span></div>
@@ -944,7 +944,7 @@ if(/^#(about|education|projects|research|publications|manuscript|blog|frames|pat
     </article>
     <article class="project" aria-labelledby="path-name">
      <figure class="viz sweep">
-      <canvas tabindex="0" role="img" width="900" height="600" aria-describedby="sweep-instructions note-detail" aria-label="Interactive 3D view of the probe trajectory"></canvas>
+      <canvas tabindex="0" role="img" width="900" height="600" aria-describedby="sweep-instructions source-note" aria-label="Interactive 3D view of the probe trajectory"></canvas>
       <figcaption><span>Fig. 02</span><label class="sweep-mode"><b>Continuous sweep</b><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m1.5 4.2 4.5 4.5 4.5-4.5"/></svg><select aria-label="Ultrasound sequence"><option value="cine">Continuous sweep</option><option value="samples">Reference samples</option></select></label></figcaption>
       <span class="sr" id="sweep-instructions">Choose a continuous sweep or five reference samples. Press Space to pause or resume playback. Use the slider to inspect a frame. Drag or use the arrow keys to rotate. Press Home to reset.</span>
       <div class="trace-frames" role="group" aria-label="Ultrasound frame shortcuts">
@@ -969,7 +969,7 @@ if(/^#(about|education|projects|research|publications|manuscript|blog|frames|pat
      <a class="text-link" href="#paths" data-jump="paths">Read my note on probe motion <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
     </article>
    </div>
-   <p class="source-note" id="source-note"><span><span id="volume-source">The smoothed thyroid surface comes from a CT reference mask with 1 mm isotropic voxels.</span> <span id="note-detail">Weave Sweep · SonoPath v2.0.1 study · R13. Simulated in v2.0.0 at 30 fps with synchronized probe poses. Blue shows the current imaging plane on the CT thyroid view.</span></span></p>
+   <p class="source-note" id="source-note"><span>These visualizations showcase results from my research on 3D thyroid reconstruction and ultrasound simulation.</span></p>
   </section>
   <section id="publications" tabindex="-1" aria-labelledby="publications-title">
    <h2 class="section-title" id="publications-title">Publications</h2>
@@ -2339,7 +2339,6 @@ function player(figure,data,volume){
   const raw=selector.value==='raw';
   pick('.sweep-mode b').textContent=selector.selectedOptions[0].textContent;
   el.setAttribute('aria-label',raw?'Thyroid reference mask shown as original 1 mm voxels':'Smoothed thyroid reference surface interpolated from the 1 mm mask');
-  $('#volume-source').textContent=raw?'The original CT reference mask contains 23,348 voxels, each 1 mm on a side.':'The smoothed thyroid surface comes from a CT reference mask with 1 mm isotropic voxels.';
   wake();
  }
  if(volume){
