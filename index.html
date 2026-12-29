@@ -287,6 +287,8 @@ nav .back-label,.reading nav .wide-label,.reading nav .mobile-label{display:none
 
 .paper-row{display:grid;grid-template-columns:46% minmax(0,1fr);gap:4%;border-top:1px solid var(--rule);padding-top:clamp(28px,3.4vw,46px)}
 #academic .paper-row h3{font-size:clamp(1.45rem,2.08vw,2.15rem);line-height:1.26;max-width:24ch}
+.paper-row + .paper-row{margin-top:clamp(28px,3.4vw,46px)}
+.paper-row + .paper-row h3{text-wrap:balance}
 .paper-row h3 span{display:block;color:#716b75;font-size:.72em;letter-spacing:-.018em;margin-bottom:.33em}
 #blog .entry:last-child{border-bottom:1px solid var(--rule)}
 #blog .eyebrow{display:block;margin-bottom:.46em}
@@ -981,6 +983,16 @@ if(/^#(about|education|projects|research|publications|manuscript|blog|frames|pat
     <div>
      <p>This manuscript explores how visual features and spatial relationships between ultrasound frames can help reconstruct anatomy in 3D.</p>
      <a class="text-link" href="mailto:xuyangranran@sjtu.edu.cn?subject=SonoWeave-3D">Contact me about this work <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+   </article>
+   <article class="paper-row">
+    <div>
+     <h3 aria-label="SonoPath: Tracing Local Tissue Perturbations Through Ultrasound Image Formation"><span>SonoPath</span> Tracing Local Tissue Perturbations Through Ultrasound Image Formation</h3>
+     <p class="eyebrow">Manuscript in preparation</p>
+    </div>
+    <div>
+     <p>SonoPath uses paired ultrasound simulations to trace how local changes in tissue affect nearby pixels and how gain compensation can hide changes in deeper echoes.</p>
+     <a class="text-link" href="mailto:xuyangranran@sjtu.edu.cn?subject=SonoPath" aria-label="Contact me about SonoPath">Contact me about this work <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
    </article>
   </section>
